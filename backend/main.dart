@@ -139,7 +139,7 @@ class _TutorPageState extends State<TutorPage> {
   bool loading=false;
   // Set true after configuring the FastAPI backend. Never embed provider secrets here.
   static const bool useBackend=false;
-  static const String apiBaseUrl='http://10.0.2.2:8000';
+  static const String apiBaseUrl='https://bilimdon-jfqc.onrender.com';
 
   Future<void> send() async {
     final q=controller.text.trim();
