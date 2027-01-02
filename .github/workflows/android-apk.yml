@@ -17,11 +17,12 @@ jobs:
       - name: Extract project
         run: |
           unzip -q bilimai_mvp_source-1.zip -d source
-          ls -R source
+
       - name: Update main.dart
         run: |
           mkdir -p source/bilimai_mvp/mobile/lib
           cp mobile/lib/main.dart source/bilimai_mvp/mobile/lib/main.dart
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -33,16 +34,10 @@ jobs:
         with:
           channel: stable
 
-            - name: Build APK
+      - name: Build APK
         working-directory: source/bilimai_mvp/mobile
         run: |
           flutter create . --platforms android
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
-          flutter pub get
-          flutter build apk --release
-                - name: Add Internet Permission
-        run: |
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' source/bilimai_mvp/mobile/android/app/src/main/AndroidManifest.xml
           flutter pub get
           flutter build apk --release
 
