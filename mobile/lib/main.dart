@@ -163,7 +163,7 @@ class _TutorPageState extends State<TutorPage> {
     } catch (e) {
   answer='Xatolik: $e';
     }
-    }
+    
     if (mounted) setState(() { messages[messages.length - 1] = (q, answer); loading = false; });
   }
   @override
