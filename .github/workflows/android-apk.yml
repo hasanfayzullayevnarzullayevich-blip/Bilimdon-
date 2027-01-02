@@ -33,10 +33,13 @@ jobs:
         with:
           channel: stable
 
-      - name: Build APK
+            - name: Build APK
         working-directory: source/bilimai_mvp/mobile
         run: |
           flutter create . --platforms android
+          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          flutter pub get
+          flutter build apk --release
                 - name: Add Internet Permission
         run: |
           sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' source/bilimai_mvp/mobile/android/app/src/main/AndroidManifest.xml
