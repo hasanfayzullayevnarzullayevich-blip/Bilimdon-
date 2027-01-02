@@ -160,8 +160,9 @@ class _TutorPageState extends State<TutorPage> {
           ? 'Это демонстрационный ответ BilimAI. Чтобы разобрать вопрос «$q», сначала определим ключевые понятия, затем закрепим их примером и упражнением. Для настоящих ответов подключите backend.'
           : 'This is a BilimAI demo response. To explore “$q”, first identify the key ideas, then reinforce them with an example and practice. Connect the backend for real AI responses.';
       }
-    } catch (_) {
-      answer=strings[widget.locale]!['error']!;
+    } catch (e) {
+  answer='Xatolik: $e';
+    }
     }
     if (mounted) setState(() { messages[messages.length - 1] = (q, answer); loading = false; });
   }
